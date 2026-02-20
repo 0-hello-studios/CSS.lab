@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS.LAB — Learn CSS</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0c0a12;--bg2:#12101c;--bg3:#1a1728;--bg4:#221f33;--bdr:#2a2640;--g:#06b6d4;--gd:#0e7490;--gg:rgba(6,182,212,.15);--y:#facc15;--yd:rgba(250,204,21,.08);--b:#38bdf8;--bd:rgba(56,189,248,.08);--r:#f87171;--p:#a78bfa;--o:#fb923c;--t1:#e8e4f0;--t2:#9e98b0;--t3:#5a5470}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Mono',monospace;background:var(--bg);color:var(--t1);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:0 0}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
+header{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);background:var(--bg2);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--bg);font-family:'Syne',sans-serif}
+.logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}.logo-text span{color:var(--g)}
+.hdr-r{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--t2)}
+.xp{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600}
+.pbar{width:120px;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}.pbar-f{height:100%;background:var(--g);transition:width .5s;border-radius:2px}
+.app{display:grid;grid-template-columns:250px 1fr;height:calc(100vh - 53px)}
+.sb{background:var(--bg2);border-right:1px solid var(--bdr);overflow-y:auto;padding:8px 0}
+.sb-sec{padding:12px 16px 4px;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3)}
+.sb-i{display:flex;align-items:center;gap:10px;padding:7px 16px;cursor:pointer;font-size:12px;color:var(--t2);transition:all .1s;border-left:2px solid transparent}
+.sb-i:hover{background:var(--bg4);color:var(--t1)}
+.sb-i.act{background:var(--gg);border-left-color:var(--g);color:var(--g)}
+.sb-i.done .si-n{background:var(--g);color:var(--bg)}
+.si-n{width:20px;height:20px;border-radius:5px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+.main{overflow-y:auto}.lv{max-width:900px;margin:0 auto;padding:32px 40px 60px}
+.l-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:14px;font-size:10px;color:var(--g);margin-bottom:12px}
+.l-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.l-desc{color:var(--t2);font-size:13px;line-height:1.7;margin-bottom:24px}
+.blk{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.blk h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:8px}
+.blk p,.blk li{font-size:12.5px;line-height:1.7;color:var(--t2)}
+.blk code{background:var(--bg);padding:1px 6px;border-radius:3px;font-size:11.5px;color:var(--g);border:1px solid var(--bdr)}
+.cds{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:12px 14px;margin:10px 0;font-size:12px;line-height:1.65;white-space:pre;overflow-x:auto;color:var(--t1)}
+.tip{background:var(--yd);border:1px solid rgba(250,204,21,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.tip strong{color:var(--y)}
+.note{background:var(--bd);border:1px solid rgba(56,189,248,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.note strong{color:var(--b)}
+/* Visual demo */
+.vd{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.vd h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px}
+.vd-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.vd-ctrl label{font-size:11px;color:var(--t2)}
+.vd-ctrl input,.vd-ctrl select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:4px 8px;border-radius:5px;font-family:inherit;font-size:12px;outline:none}
+.vd-ctrl input[type=range]{width:120px;accent-color:var(--g)}
+.vd-ctrl input[type=number]{width:55px}
+.vd-ctrl input[type=text]{width:140px}
+.vd-ctrl button{all:unset;cursor:pointer;padding:3px 10px;border-radius:5px;font-size:11px;font-family:inherit}
+.vd-out{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;font-size:13px;line-height:1.7;min-height:50px;transition:all .2s}
+.hl{background:var(--gg);border:1px solid var(--gd);padding:1px 4px;border-radius:3px;color:var(--g)}
+.dm{color:var(--t3)}.ac{color:var(--y)}
+.mem-boxes{display:flex;flex-wrap:wrap;gap:10px}
+.mem-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;min-width:70px;text-align:center;transition:all .3s}
+.mem-box.on{border-color:var(--g);box-shadow:0 0 12px var(--gg)}
+.mb-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.mb-v{font-size:16px;font-weight:600;color:var(--t1)}.mb-t{font-size:9px;color:var(--t3);margin-top:2px}
+.arr-vis{display:flex;gap:2px;flex-wrap:wrap}
+.arr-c{background:var(--bg2);border:1px solid var(--bdr);border-radius:5px;padding:6px 10px;font-size:12px;text-align:center;min-width:32px;transition:all .2s;position:relative}
+.arr-c.sel{border-color:var(--g);background:var(--gg);color:var(--g)}
+.arr-c .idx{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--t3)}
+/* Sandbox */
+.sbx{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sbx-h{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px}
+.sbx-lbl{color:var(--g);font-weight:600;display:flex;align-items:center;gap:6px}
+.sbx-lbl::before{content:'';width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sbx-run{background:var(--g);color:var(--bg);border:none;padding:4px 12px;border-radius:5px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.sbx-run:hover{filter:brightness(1.1)}
+.sbx-body{display:grid;grid-template-columns:1fr 1fr;min-height:140px}
+.sbx-code{border-right:1px solid var(--bdr)}
+.sbx-code textarea{width:100%;height:100%;min-height:140px;background:0 0;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;padding:12px 14px;resize:vertical;tab-size:4;white-space:pre}
+.sbx-out{padding:12px 14px;font-size:12px;line-height:1.65;color:var(--t2);overflow:auto;max-height:300px}
+.sbx-out .succ{color:var(--g)}.sbx-out .err{color:var(--r)}.sbx-out .inf{color:var(--b);font-style:italic}
+.nav-row{display:flex;gap:8px;margin-top:28px}
+.nav-btn{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg3);color:var(--t2);font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--bg4);color:var(--t1)}
+.nav-btn.pri{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:600}
+/* Tabs */
+.tabs{display:flex;gap:4px}
+.tab{all:unset;cursor:pointer;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;color:var(--t2);transition:all .15s}
+.tab:hover{background:var(--bg4);color:var(--t1)}
+.tab.act{background:var(--gg);color:var(--g);font-weight:600}
+#robotView{display:none}
+/* Robot Grid */
+.robot-app{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 53px);overflow:hidden}
+.robot-left{display:flex;flex-direction:column;border-right:1px solid var(--bdr)}
+.robot-grid-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px;position:relative;overflow:hidden}
+.robot-grid{display:grid;gap:1px;background:var(--bdr);border:2px solid var(--bdr);border-radius:8px;overflow:hidden}
+.robot-cell{width:48px;height:48px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;transition:background .2s}
+.robot-cell.wall{background:#1a1a2e}
+.robot-cell.gem{background:var(--bg2)}
+.robot-cell.goal{background:rgba(34,197,94,.05)}
+.robot-cell.path{background:rgba(56,189,248,.04)}
+.robot-cell.visited{background:rgba(167,139,250,.06)}
+.robot-bot{position:absolute;font-size:28px;transition:all .25s ease;z-index:10;filter:drop-shadow(0 0 8px var(--gg))}
+.robot-info{padding:12px 20px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.robot-level-info{display:flex;align-items:center;gap:12px}
+.robot-level-badge{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600;font-size:11px}
+.robot-objective{color:var(--t2);font-size:11px;max-width:300px}
+/* Robot editor */
+.robot-right{display:flex;flex-direction:column;background:var(--bg)}
+.robot-toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr)}
+.robot-toolbar-left{display:flex;align-items:center;gap:10px;font-size:12px}
+.robot-toolbar-left .dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.robot-run{background:var(--g);color:var(--bg);border:none;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.robot-run:hover{filter:brightness(1.1)}
+.robot-run:disabled{opacity:.5;cursor:not-allowed}
+.robot-speed{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2)}
+.robot-speed select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:3px 6px;border-radius:4px;font-family:inherit;font-size:11px}
+.robot-editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.robot-editor textarea{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;padding:16px;resize:none;tab-size:4;white-space:pre}
+.robot-console{border-top:1px solid var(--bdr);background:var(--bg2);min-height:100px;max-height:160px;overflow-y:auto;padding:10px 16px;font-size:12px;line-height:1.6;color:var(--t2)}
+.robot-console .rc-ok{color:var(--g)}.robot-console .rc-err{color:var(--r)}.robot-console .rc-info{color:var(--b)}
+.robot-levels{display:flex;gap:4px;flex-wrap:wrap}
+.robot-lvl-btn{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--t2);transition:all .15s}
+.robot-lvl-btn:hover{background:var(--bg4);color:var(--t1)}
+.robot-lvl-btn.cur{background:var(--gg);border-color:var(--gd);color:var(--g)}
+.robot-lvl-btn.beat{background:var(--g);color:var(--bg)}
+/* API ref panel */
+.robot-api{padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px;color:var(--t2);max-height:120px;overflow-y:auto}
+.robot-api code{background:var(--bg);padding:1px 5px;border-radius:3px;font-size:10.5px;color:var(--g);border:1px solid var(--bdr)}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sb{display:none}.lv{padding:20px}.sbx-body{grid-template-columns:1fr}.sbx-out{border-top:1px solid var(--bdr)}}
+
+</style></head><body>
+<header>
+<div class="logo"><div class="logo-icon" style="background:var(--g)">CSS</div><div class="logo-text">CSS<span>.LAB</span></div></div>
+<div class="tabs"><button class="tab act" id="tab-learn" onclick="switchTab('learn')">📖 Learn</button><button class="tab" id="tab-robot" onclick="switchTab('robot')">🎨 Playground</button></div>
+<div class="hdr-r"><div class="pbar"><div class="pbar-f" id="pbar" style="width:0%"></div></div><span id="ptxt">0/30</span><div class="xp" id="xpb">0 XP</div></div>
+</header>
+<div id="learnView" class="app"><nav class="sb" id="sb"></nav><div class="main" id="main"></div></div>
+<div id="robotView" class="robot-app">
+<div class="robot-left">
+<div class="robot-grid-wrap"><div id="robotGrid" class="robot-grid"></div><div id="robotBot" class="robot-bot">🤖</div></div>
+<div class="robot-info">
+<div class="robot-level-info"><div class="robot-level-badge" id="rLevelBadge">Level 1</div><div class="robot-levels" id="rLevelBtns"></div></div>
+<div class="robot-objective" id="rObjective">Move the robot to the green goal.</div>
+</div>
+</div>
+<div class="robot-right">
+<div class="robot-toolbar">
+<div class="robot-toolbar-left"><span class="dot"></span><span>robot.luau</span></div>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="robot-speed"><span>Speed:</span><select id="rSpeed"><option value="300">Normal</option><option value="150">Fast</option><option value="50">Turbo</option><option value="600">Slow</option></select></div>
+<button class="robot-run" id="rRunBtn" onclick="robotRun()">▶ Run</button>
+<button class="robot-run" style="background:var(--bg3);color:var(--t2);border:1px solid var(--bdr)" onclick="robotReset()">↺ Reset</button>
+</div>
+</div>
+<div class="robot-api" id="rApiRef"></div>
+<div class="robot-editor"><textarea id="rCode" spellcheck="false" placeholder="-- Write Luau to control the robot..."></textarea></div>
+<div class="robot-console" id="rConsole"><span class="rc-info">Write Luau and press Run.</span></div>
+</div>
+</div>
+<script>
+const L=[
+{t:"What is CSS?",c:"Basics",desc:"CSS controls how HTML looks. Selectors target elements, properties change appearance.",
+code:'/* CSS rule structure */\nselector {\n    property: value;\n}\n\nh1 {\n    color: blue;\n    font-size: 24px;\n    margin-bottom: 16px;\n}',
+extra:'<div class="tip"><strong>💡</strong> CSS = Cascading Style Sheets. Later rules override earlier ones.</div>'},
+
+{t:"Selectors",c:"Basics",desc:"Target elements by tag, class (<code>.</code>), ID (<code>#</code>), or combinator.",
+code:'/* Tag */\np { color: gray; }\n\n/* Class */\n.card { background: white; }\n\n/* ID (avoid) */\n#header { height: 60px; }\n\n/* Combinators */\n.card h2 { font-size: 18px; }     /* descendant */\n.card > p { margin: 0; }          /* direct child */\n.btn + .btn { margin-left: 8px; } /* adjacent */\n\n/* Pseudo-classes */\na:hover { color: red; }\nli:nth-child(odd) { background: #f5f5f5; }',
+extra:'<div class="blk"><h3>Specificity (high → low)</h3><div class="cds">!important  →  overrides all (avoid)\ninline      →  style="..."\n#id         →  100 pts\n.class      →  10 pts\ntag         →  1 pt</div></div>'},
+
+{t:"Colors",c:"Basics",desc:"Hex, RGB, HSL, named. HSL is most intuitive for humans.",
+vis:{title:"Color mixer",ctrl:'<label>H:<input type="range" id="v_ch" min="0" max="360" value="200" oninput="uv(2)" style="width:80px"></label> <label>S:<input type="range" id="v_cs" min="0" max="100" value="80" oninput="uv(2)" style="width:80px"></label> <label>L:<input type="range" id="v_cl" min="0" max="100" value="50" oninput="uv(2)" style="width:80px"></label>',
+fn:()=>{const h=E('v_ch').value,s=E('v_cs').value,l=E('v_cl').value;const c=`hsl(${h}, ${s}%, ${l}%)`;return`<div style="display:flex;gap:16px;align-items:center"><div style="width:80px;height:80px;border-radius:12px;background:${c};border:2px solid var(--bdr)"></div><div><div style="font-size:14px;font-weight:700;color:${c}">■ ${c}</div><div style="font-size:11px;margin-top:4px" class="dm">H=${h}° S=${s}% L=${l}%</div></div></div>`}},
+code:'/* Named */\ncolor: cornflowerblue;\n\n/* Hex */\ncolor: #ff6b35;\ncolor: #ff6b3580;   /* with alpha */\n\n/* RGB */\ncolor: rgb(255, 107, 53);\ncolor: rgba(255, 107, 53, 0.5);\n\n/* HSL (best!) */\ncolor: hsl(200, 80%, 50%);\ncolor: hsla(200, 80%, 50%, 0.5);'},
+
+{t:"Units",c:"Basics",desc:"<code>rem</code> for sizing, <code>%</code> for layout, <code>px</code> for borders.",
+code:'/* Absolute */\nwidth: 200px;\nborder: 1px solid;\n\n/* Relative — preferred */\nfont-size: 1rem;    /* root font size */\npadding: 1.5em;     /* parent font size */\nwidth: 50%;         /* parent width */\nheight: 100vh;      /* viewport height */\n\n/* Modern clamp */\nwidth: clamp(300px, 50%, 800px);\nfont-size: clamp(1rem, 2.5vw, 2rem);'},
+
+{t:"Box Model",c:"Layout",desc:"content → padding → border → margin. Always use <code>border-box</code>.",
+vis:{title:"Box model",ctrl:'<label>P:<input type="range" id="v_bp" min="0" max="40" value="16" oninput="uv(4)" style="width:60px"></label> <label>B:<input type="range" id="v_bb" min="0" max="8" value="2" oninput="uv(4)" style="width:60px"></label> <label>M:<input type="range" id="v_bm" min="0" max="40" value="12" oninput="uv(4)" style="width:60px"></label>',
+fn:()=>{const p=E('v_bp').value,b=E('v_bb').value,m=E('v_bm').value;const t=200+parseInt(p)*2+parseInt(b)*2;return`<div style="display:inline-block;background:rgba(248,113,113,.1);padding:${m}px;border-radius:6px"><div style="font-size:8px;text-align:center;color:var(--r);margin-bottom:2px">margin ${m}px</div><div style="background:rgba(234,179,8,.15);padding:${b}px;border:${b}px solid var(--y);border-radius:4px"><div style="font-size:8px;text-align:center;color:var(--y)">border ${b}px</div><div style="background:rgba(6,182,212,.1);padding:${p}px;border-radius:2px"><div style="font-size:8px;text-align:center;color:var(--b)">padding ${p}px</div><div style="background:var(--bg);width:200px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:2px;font-size:10px">content</div></div></div></div><div style="margin-top:6px;font-size:10px" class="dm">Total: <span class="hl">${t}px</span> without border-box</div>`}},
+code:'/* ALWAYS add this reset */\n*, *::before, *::after {\n    box-sizing: border-box;\n}\n\n.box {\n    width: 200px;\n    padding: 16px;\n    border: 2px solid;\n    /* With border-box: always 200px */\n}'},
+
+{t:"Display",c:"Layout",desc:"<code>block</code>, <code>inline</code>, <code>flex</code>, <code>grid</code>, <code>none</code>.",
+code:'/* Block: full width, stacks */\ndiv, p, h1 { display: block; }\n\n/* Inline: flows with text */\nspan, a { display: inline; }\n\n/* Inline-block: inline + sizing */\n.badge { display: inline-block; padding: 4px 8px; }\n\n/* Flex: 1D layout */\n.row { display: flex; gap: 8px; }\n\n/* Grid: 2D layout */\n.grid { display: grid; grid-template-columns: 1fr 1fr; }\n\n/* Hidden */\n.hidden { display: none; }'},
+
+{t:"Flexbox",c:"Layout",desc:"One-dimensional layout. Go-to for rows, columns, centering.",
+vis:{title:"Flex playground",ctrl:'<label>Dir: <select id="v_fd" onchange="uv(6)"><option>row</option><option>column</option><option>row-reverse</option></select></label> <label>Just: <select id="v_fj" onchange="uv(6)"><option>flex-start</option><option>center</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select></label> <label>Align: <select id="v_fa" onchange="uv(6)"><option>stretch</option><option>center</option><option>flex-start</option><option>flex-end</option></select></label>',
+fn:()=>{const d=E('v_fd').value,j=E('v_fj').value,a=E('v_fa').value;return`<div style="display:flex;flex-direction:${d};justify-content:${j};align-items:${a};gap:8px;min-height:100px;background:var(--bg2);border:1px dashed var(--bdr);border-radius:8px;padding:12px">${[1,2,3].map(n=>`<div style="background:var(--gg);border:1px solid var(--gd);border-radius:6px;padding:12px 20px;font-size:12px;color:var(--g);font-weight:700">${n}</div>`).join('')}</div><div style="margin-top:4px;font-size:10px" class="dm">${d} | ${j} | ${a}</div>`}},
+code:'.container {\n    display: flex;\n    flex-direction: row;\n    justify-content: center;  /* main axis */\n    align-items: center;      /* cross axis */\n    gap: 16px;\n    flex-wrap: wrap;\n}\n\n.item { flex: 1; }           /* grow equally */\n.fixed { flex: 0 0 200px; }  /* fixed width */'},
+
+{t:"CSS Grid",c:"Layout",desc:"Two-dimensional layout. Page structure, card grids.",
+vis:{title:"Grid playground",ctrl:'<label>Cols: <input type="number" id="v_gc" value="3" min="1" max="6" oninput="uv(7)" style="width:40px"></label> <label>Gap: <input type="range" id="v_gg" min="0" max="20" value="8" oninput="uv(7)" style="width:60px"></label>',
+fn:()=>{const c=E('v_gc').value,g=E('v_gg').value;return`<div style="display:grid;grid-template-columns:repeat(${c},1fr);gap:${g}px">${[1,2,3,4,5,6].map(n=>`<div style="background:var(--gg);border:1px solid var(--gd);border-radius:6px;padding:14px;text-align:center;font-size:12px;color:var(--g);font-weight:700">${n}</div>`).join('')}</div><div style="margin-top:4px;font-size:10px" class="dm">repeat(${c}, 1fr) gap: ${g}px</div>`}},
+code:'.grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 16px;\n}\n\n/* Responsive (no media query!) */\n.cards {\n    grid-template-columns:\n        repeat(auto-fill, minmax(250px, 1fr));\n}'},
+
+{t:"Position",c:"Layout",desc:"<code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>.",
+code:'/* Relative: offset from normal */\n.nudged { position: relative; top: -4px; }\n\n/* Absolute: within relative parent */\n.badge { position: absolute; top: -8px; right: -8px; }\n.parent { position: relative; }\n\n/* Fixed: stays in viewport */\n.navbar {\n    position: fixed;\n    top: 0; left: 0;\n    width: 100%; z-index: 100;\n}\n\n/* Sticky: scrolls then sticks */\n.sticky { position: sticky; top: 0; }'},
+
+{t:"Typography",c:"Styling",desc:"Font stack, sizing, line height, text control.",
+code:'body {\n    font-family: system-ui, sans-serif;\n    font-size: 16px;\n    line-height: 1.5;\n    color: #333;\n}\n\nh1 {\n    font-size: 2rem;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n\n.body-text { max-width: 65ch; }\n\n.truncate {\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}'},
+
+{t:"Backgrounds",c:"Styling",desc:"Colors, gradients, images, layers.",
+vis:{title:"Gradient builder",ctrl:'<label>From: <input type="color" id="v_g1" value="#06b6d4" oninput="uv(10)"></label> <label>To: <input type="color" id="v_g2" value="#8b5cf6" oninput="uv(10)"></label> <label>Angle: <input type="range" id="v_ga" min="0" max="360" value="135" oninput="uv(10)" style="width:80px"></label>',
+fn:()=>{const c1=E('v_g1').value,c2=E('v_g2').value,a=E('v_ga').value;const g=`linear-gradient(${a}deg, ${c1}, ${c2})`;return`<div style="height:70px;border-radius:10px;background:${g}"></div><div style="margin-top:4px;font-size:10px" class="dm"><code>background: ${g}</code></div>`}},
+code:'.solid { background: #1a1a2e; }\n\n.gradient {\n    background: linear-gradient(135deg, #06b6d4, #8b5cf6);\n}\n\n.radial {\n    background: radial-gradient(circle, #06b6d4, transparent);\n}\n\n.image {\n    background: url("bg.jpg") center/cover no-repeat;\n}'},
+
+{t:"Borders & Shadows",c:"Styling",desc:"Rounded corners, box shadows.",
+vis:{title:"Shadow builder",ctrl:'<label>X:<input type="range" id="v_sx" min="-20" max="20" value="4" oninput="uv(11)" style="width:50px"></label> <label>Y:<input type="range" id="v_sy" min="-20" max="20" value="6" oninput="uv(11)" style="width:50px"></label> <label>Blur:<input type="range" id="v_sb" min="0" max="40" value="12" oninput="uv(11)" style="width:50px"></label> <label>R:<input type="range" id="v_sr" min="0" max="24" value="8" oninput="uv(11)" style="width:50px"></label>',
+fn:()=>{const x=E('v_sx').value,y=E('v_sy').value,b=E('v_sb').value,r=E('v_sr').value;return`<div style="display:flex;justify-content:center;padding:30px"><div style="width:140px;height:70px;background:var(--bg3);border-radius:${r}px;box-shadow:${x}px ${y}px ${b}px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--t2)">Card</div></div><div style="font-size:9px" class="dm">border-radius:${r}px; box-shadow:${x}px ${y}px ${b}px</div>`}},
+code:'.card {\n    border: 1px solid #e2e8f0;\n    border-radius: 12px;\n    box-shadow: 0 4px 12px rgba(0,0,0,0.1);\n}\n\n.elevated {\n    box-shadow:\n        0 1px 2px rgba(0,0,0,0.05),\n        0 4px 12px rgba(0,0,0,0.1);\n}\n\n.pill { border-radius: 9999px; }\n.circle { border-radius: 50%; }'},
+
+{t:"Transitions",c:"Animation",desc:"Smooth changes on hover, focus, class toggle.",
+code:'.button {\n    background: #06b6d4;\n    padding: 8px 16px;\n    border-radius: 6px;\n    transition: all 0.2s ease;\n}\n.button:hover {\n    background: #0891b2;\n    transform: translateY(-2px);\n    box-shadow: 0 4px 12px rgba(6,182,212,0.3);\n}\n\ntransition: all 0.3s ease;\ntransition: all 0.3s ease-in-out;\ntransition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);'},
+
+{t:"Keyframes",c:"Animation",desc:"Multi-step animations with <code>@keyframes</code>.",
+code:'@keyframes fadeIn {\n    from { opacity: 0; transform: translateY(10px); }\n    to   { opacity: 1; transform: translateY(0); }\n}\n.card { animation: fadeIn 0.3s ease forwards; }\n\n@keyframes spin {\n    to { transform: rotate(360deg); }\n}\n.loader { animation: spin 1s linear infinite; }\n\n@keyframes pulse {\n    0%, 100% { transform: scale(1); }\n    50%      { transform: scale(1.05); }\n}\n.badge { animation: pulse 2s ease infinite; }'},
+
+{t:"Transforms",c:"Animation",desc:"Translate, rotate, scale without affecting layout.",
+code:'.move  { transform: translateX(20px); }\n.shift { transform: translate(10px, -5px); }\n.spin  { transform: rotate(45deg); }\n.grow  { transform: scale(1.2); }\n\n/* Combine */\n.card:hover {\n    transform: translateY(-4px) scale(1.02);\n}\n\n/* 3D */\n.flip {\n    transform: perspective(600px) rotateY(180deg);\n}\n\n.rotate-corner {\n    transform-origin: top left;\n    transform: rotate(15deg);\n}'},
+
+{t:"Responsive Design",c:"Responsive",desc:"Mobile-first: base CSS for phones, <code>min-width</code> for larger.",
+code:'/* Mobile first */\n.grid { display: grid; gap: 16px; }\n\n/* Tablet 768px+ */\n@media (min-width: 768px) {\n    .grid { grid-template-columns: repeat(2, 1fr); }\n}\n\n/* Desktop 1024px+ */\n@media (min-width: 1024px) {\n    .grid { grid-template-columns: repeat(3, 1fr); }\n}\n\n/* Container queries (modern) */\n.wrapper { container-type: inline-size; }\n@container (min-width: 400px) {\n    .card { flex-direction: row; }\n}'},
+
+{t:"CSS Variables",c:"Responsive",desc:"Custom properties for theming. Cascading, scoped, runtime.",
+vis:{title:"Theme colors",ctrl:'<label>Primary: <input type="color" id="v_tp" value="#06b6d4" oninput="uv(16)"></label> <label>Radius: <input type="range" id="v_tr" min="0" max="20" value="8" oninput="uv(16)" style="width:60px"></label>',
+fn:()=>{const c=E('v_tp').value,r=E('v_tr').value;return`<div style="display:flex;gap:10px"><div style="padding:12px 20px;background:${c};border-radius:${r}px;color:white;font-size:12px;font-weight:700">Button</div><div style="padding:10px 14px;border:2px solid ${c};border-radius:${r}px;font-size:12px;color:${c}">Outline</div><div style="padding:10px 14px;background:${c}15;border-radius:${r}px;font-size:12px;color:${c}">Ghost</div></div>`}},
+code:':root {\n    --primary: #06b6d4;\n    --text: #1a1a2e;\n    --bg: #ffffff;\n    --radius: 8px;\n}\n\n[data-theme="dark"] {\n    --primary: #22d3ee;\n    --text: #e2e8f0;\n    --bg: #0f172a;\n}\n\n.button {\n    background: var(--primary);\n    border-radius: var(--radius);\n}'},
+
+{t:"Pseudo-elements",c:"Techniques",desc:"<code>::before</code> / <code>::after</code> — decorative content, no HTML needed.",
+code:'.title::before {\n    content: "";\n    display: block;\n    width: 40px; height: 3px;\n    background: var(--primary);\n    margin-bottom: 8px;\n}\n\n.required::after {\n    content: " *";\n    color: red;\n}\n\n.overlay::after {\n    content: "";\n    position: absolute;\n    inset: 0;\n    background: rgba(0,0,0,0.5);\n}'},
+
+{t:"Overflow & Clipping",c:"Techniques",desc:"Control what happens when content exceeds its container.",
+code:'.scroll { overflow: auto; }\n.clip-x { overflow-x: hidden; }\n\n/* Single-line truncate */\n.truncate {\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n/* Multi-line clamp */\n.clamp {\n    display: -webkit-box;\n    -webkit-line-clamp: 3;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n}'},
+
+{t:"Aspect Ratio & Object Fit",c:"Techniques",desc:"Control media sizing and proportions.",
+code:'.video { aspect-ratio: 16 / 9; }\n.square { aspect-ratio: 1; }\n\nimg {\n    width: 100%;\n    height: 200px;\n    object-fit: cover;     /* crop to fill */\n    object-position: center;\n}\n\n.contain { object-fit: contain; }  /* fit inside */\n.fill    { object-fit: fill; }     /* stretch */'},
+
+{t:"has() Selector",c:"Modern CSS",desc:"The parent selector. Style parents based on children.",
+code:'.form-group:has(input:focus) {\n    border-color: var(--primary);\n}\n\n.card:has(img) {\n    grid-template-rows: 200px 1fr;\n}\n\nnav:has(.active) {\n    background: #f0f0f0;\n}\n\n.list:has(> :nth-child(4)) {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n}',
+extra:'<div class="tip"><strong>💡</strong> <code>:has()</code> is the most powerful CSS addition in years.</div>'},
+
+{t:"Nesting",c:"Modern CSS",desc:"Native CSS nesting. No preprocessor needed. <code>&</code> = parent.",
+code:'.card {\n    padding: 16px;\n    background: white;\n\n    & h2 {\n        font-size: 1.25rem;\n        margin-bottom: 8px;\n    }\n\n    & p { color: #666; }\n\n    &:hover {\n        box-shadow: 0 4px 12px rgba(0,0,0,0.1);\n    }\n\n    &.featured {\n        border: 2px solid gold;\n    }\n\n    @media (min-width: 768px) {\n        padding: 24px;\n    }\n}'},
+
+{t:"Container Queries",c:"Modern CSS",desc:"Style based on parent size. Component-level responsive.",
+code:'.card-wrapper {\n    container-type: inline-size;\n    container-name: card;\n}\n\n@container card (min-width: 400px) {\n    .card {\n        display: flex;\n        gap: 16px;\n    }\n    .card img { width: 200px; }\n}\n\n@container card (max-width: 399px) {\n    .card img { width: 100%; }\n}',
+extra:'<div class="tip"><strong>💡</strong> Container queries make truly reusable components that adapt to placement.</div>'},
+
+{t:"Resets & Layers",c:"Patterns",desc:"Clean slate + <code>@layer</code> for specificity control.",
+code:'/* Modern reset */\n*, *::before, *::after {\n    box-sizing: border-box;\n    margin: 0;\n}\nhtml { scroll-behavior: smooth; }\nbody {\n    min-height: 100vh;\n    line-height: 1.5;\n    -webkit-font-smoothing: antialiased;\n}\nimg, svg { display: block; max-width: 100%; }\n\n/* Cascade layers */\n@layer reset, base, components, utilities;\n@layer utilities { .sr-only { /*...*/ } }'},
+
+{t:"Common Patterns",c:"Patterns",desc:"CSS patterns you will use in every project.",
+code:'/* Center anything */\n.center {\n    display: grid;\n    place-items: center;\n}\n\n/* Sticky footer */\nbody {\n    min-height: 100vh;\n    display: grid;\n    grid-template-rows: auto 1fr auto;\n}\n\n/* Full-bleed in container */\n.full-bleed {\n    width: 100vw;\n    margin-inline: calc(50% - 50vw);\n}\n\n/* Visually hidden */\n.sr-only {\n    position: absolute;\n    width: 1px; height: 1px;\n    overflow: hidden;\n    clip: rect(0,0,0,0);\n}',
+extra:'<div class="tip"><strong>💡</strong> <code>display: grid; place-items: center;</code> = fastest centering.</div>'}
+];
+
+// ═══ HELPERS ═══
+const E=id=>document.getElementById(id);
+const H=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let ci=0,done=new Set(),xp=0;
+window._ld=["A","B","C","D"];window._dd={name:"Alex",level:10,hp:100};
+const vdFns={};
+function uv(i){const fn=vdFns[i];const el=document.getElementById('vdo_'+i);if(fn&&el)el.innerHTML=fn();}
+function LO(op){switch(op){case'push':_ld.push(String.fromCharCode(65+_ld.length));break;case'pop':if(_ld.length)_ld.pop();break;case'sort':_ld.sort();break;case'rev':_ld.reverse();break;case'rst':window._ld=["A","B","C","D"];}uv(11);}
+function DO(op){switch(op){case'set':_dd[E('v_dk').value]=isNaN(E('v_dv').value)?E('v_dv').value:Number(E('v_dv').value);break;case'del':delete _dd[E('v_dk').value];break;case'rst':window._dd={name:"Alex",level:10,hp:100};}uv(14);}
+
+// ═══ RENDER ═══
+function updH(){E('pbar').style.width=(done.size/L.length*100)+'%';E('ptxt').textContent=done.size+'/'+L.length;E('xpb').textContent=xp+' XP';}
+function rSB(){let cat='',h='';L.forEach((l,i)=>{if(l.c!==cat){cat=l.c;h+=`<div class="sb-sec">${cat}</div>`;}h+=`<div class="sb-i ${i===ci?'act':''} ${done.has(i)?'done':''}" onclick="go(${i})"><div class="si-n">${done.has(i)?'✓':(i+1)}</div><span>${l.t}</span></div>`;});E('sb').innerHTML=h;}
+function go(i){
+  ci=i;rSB();const l=L[i];
+  let h=`<div class="lv"><div class="l-badge">Lesson ${String(i+1).padStart(2,'0')}</div><h1 class="l-title">${l.t}</h1><p class="l-desc">${l.desc}</p>`;
+  // Visual demo
+  if(l.vis){vdFns[i]=l.vis.fn;h+=`<div class="vd"><h3>👁 ${l.vis.title}</h3><div class="vd-ctrl">${l.vis.ctrl}</div><div class="vd-out" id="vdo_${i}"></div></div>`;}
+  // Extra content before sandbox
+  if(l.extra) h+=l.extra;
+  // Sandbox
+  h+=`<div class="sbx"><div class="sbx-h"><div class="sbx-lbl">Interactive Sandbox</div><button class="sbx-run" onclick="run(${i})">▶ Run</button></div><div class="sbx-body"><div class="sbx-code"><textarea id="sc_${i}" spellcheck="false">${H(l.code)}</textarea></div><div class="sbx-out" id="so_${i}"><span class="inf">Press Run or Ctrl+Enter</span></div></div></div>`;
+  // Nav
+  h+=`<div class="nav-row">${i>0?`<button class="nav-btn" onclick="go(${i-1})">← Previous</button>`:'<div></div>'}${i<L.length-1?`<button class="nav-btn pri" onclick="go(${i+1})">Next →</button>`:`<button class="nav-btn pri" onclick="alert('🎉 All 40 lessons complete!')">🎉 Finish!</button>`}</div></div>`;
+  E('main').innerHTML=h;E('main').scrollTop=0;
+  // Init visual demo
+  if(l.vis)setTimeout(()=>uv(i),20);
+  // Tab support in textareas
+  const ta=E('sc_'+i);if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,end=ta.selectionEnd;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(end);ta.selectionStart=ta.selectionEnd=s+4;}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(i);}if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind.length+ext.length;}});}
+}
+
+
+
+
+// ═══ CSS INTERPRETER ═══
+function run(i){const code=E('sc_'+i).value;const out=E('so_'+i);if(code.trim()){out.innerHTML='<div class="succ" style="white-space:pre-wrap;font-size:11px;line-height:1.6">'+H(code).replace(/\/\*(.*?)\*\//gs,'<span style="color:var(--t3)">/*$1*/</span>').replace(/([\w-]+)\s*:/g,'<span style="color:#7dd3fc">$1</span>:').replace(/(#[0-9a-fA-F]{3,8})/g,'<span style="color:$1">●</span> $1')+'</div>';if(!done.has(ci)){done.add(ci);xp+=25;updH();rSB();}}else{out.innerHTML='<span class="inf">Write CSS and press Run</span>';}}
+
+// ═══ TAB SWITCHING ═══
+function switchTab(t){if(t==='robot')setTimeout(initPlayground,50);
+  document.getElementById('learnView').style.display=t==='learn'?'grid':'none';
+  document.getElementById('robotView').style.display=t==='robot'?'grid':'none';
+  document.getElementById('tab-learn').classList.toggle('act',t==='learn');
+  document.getElementById('tab-robot').classList.toggle('act',t==='robot');
+  if(t==='robot'&&!window._robotInit){window._robotInit=true;initRobot();}
+}
+
+// ═══ ROBOT ENGINE ═══
+const RLEVELS=[
+  {name:"First Steps",w:6,h:6,
+   obj:"Move the robot to the 🟢 goal using <code>robot.move_right()</code> and <code>robot.move_down()</code>.",
+   hint:"# Move right 3 times, then down 3 times\nrobot.move_right()\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[3,3]],walls:[],gems:[],
+   api:["robot.moveUp()","robot.moveDown()","robot.moveLeft()","robot.moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Loops",w:7,h:5,
+   obj:"Use a <code>for</code> loop to move the robot 6 spaces right to reach the goal.",
+   hint:"# Use a loop instead of repeating!\nfor i in range(6):\n    robot.move_right()",
+   bot:[0,2],goal:[[6,2]],walls:[],gems:[],
+   api:["for (let i=0; i<n; i++):","robot.move_up/down/left/right()"],
+   check:s=>s.goals===1},
+  {name:"Gem Collector",w:7,h:7,
+   obj:"Collect all 💎 gems. Use <code>robot.grab()</code> when standing on a gem.",
+   hint:"# Collect gems in a line\nfor i in range(5):\n    robot.move_right()\n    robot.grab()",
+   bot:[0,3],goal:[],gems:[[1,3],[2,3],[3,3],[4,3],[5,3]],walls:[],
+   api:["robot.grab()","robot:hasGem()","robot:gemsLeft()"],
+   check:s=>s.gems>=5},
+  {name:"Walls",w:8,h:8,
+   obj:"Navigate around walls to reach the goal. Plan your path!",
+   hint:"# Go right, then navigate around the wall\nfor i in range(3):\n    robot.move_right()\nfor i in range(4):\n    robot.move_down()\nfor i in range(4):\n    robot.move_right()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[7,6]],walls:[[3,0],[3,1],[3,2],[3,3],[3,4],[5,3],[5,4],[5,5],[5,6],[5,7]],gems:[],
+   api:["robot.canMove(dir)","robot:getPos()","robot.moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Sensing",w:8,h:6,
+   obj:"Use <code>robot.can_move()</code> to navigate a maze. Check before you move!",
+   hint:'// Wall-following algorithm\nfor (let step = 0; step < 30; step++)\n    if (robot.canMove("right"):\n        robot.moveRight()\n    } else if (robot.canMove("down"):\n        robot.moveDown()\n    elif robot.canMove("left"):\n        robot.moveLeft()\n    else) {\n        robot) {moveUp()\n}',
+   bot:[0,0],goal:[[7,5]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,2],[3,3],[3,4],[3,5],[5,0],[5,1],[5,2],[5,3],[6,3],[7,0],[7,1],[7,2],[7,3]],
+   api:['robot.canMove("up"/"down"/"left"/"right")','if/elif/else','robot:getPos() → (x,y)'],
+   check:s=>s.goals===1},
+  {name:"Functions",w:8,h:8,
+   obj:"Define a function to collect a row of gems, then call it 3 times.",
+   hint:"def collect_row():\n    for i in range(6):\n        robot.move_right()\n        robot.grab()\n    # Go back and down\n    for i in range(6):\n        robot.move_left()\n    robot.move_down()\n\ncollect_row()\ncollect_row()\ncollect_row()",
+   bot:[0,1],goal:[],gems:[[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3]],walls:[],
+   api:["def my_function():","robot.grab()","Use functions to avoid repeating code"],
+   check:s=>s.gems>=18},
+  {name:"While Loop",w:8,h:8,
+   obj:"Use <code>while</code> and <code>robot.can_move()</code> to walk until you hit a wall, then turn.",
+   hint:'// Walk right until wall, then down, repeat\nwhile (robot.canMove("right"):\n    robot.moveRight()\nwhile robot.canMove("down"):\n    robot)moveDown()',
+   bot:[0,0],goal:[[7,7]],walls:[[4,0],[4,1],[4,2],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4]],gems:[],
+   api:['while condition:','robot.canMove("dir")','Combine while + sensing'],
+   check:s=>s.goals===1},
+  {name:"Zigzag",w:10,h:8,
+   obj:"Collect ALL gems in a zigzag pattern. Use variables to track direction.",
+   hint:'going_right = true\nfor (let row = 0; row < 6; row++)\n    for (let col = 0; col < 8; col++)\n        robot.grab()\n        if (going_right:\n            if robot.canMove("right"):\n                robot.moveRight()\n        } else {\n            if robot.canMove("left"):\n                robot.moveLeft()\n    robot) {moveDown()\n    going_right = not going_right\n    end\n}',
+   bot:[0,0],goal:[],gems:(()=>{const g=[];for(let y=0;y<6;y++)for(let x=0;x<9;x++)g.push([x,y]);return g;})(),walls:[],
+   api:["Variables: going_right = True","not (flip boolean)","Nested for loops"],
+   check:s=>s.gems>=40},
+  {name:"Pathfinder",w:10,h:10,
+   obj:"Navigate a complex maze to reach the goal. Use sensing + while loops.",
+   hint:'// Right-hand wall following\nfor (let step = 0; step < 80; step++)\n    if (robot.atGoal():\n        break\n    if robot.canMove("right"):\n        robot.moveRight()\n    } else if (robot.canMove("down"):\n        robot.moveDown()\n    elif robot.canMove("up"):\n        robot.moveUp()\n    elif robot.canMove("left")) {\n        robot) {moveLeft()\n}',
+   bot:[0,0],goal:[[9,9]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,1],[3,2],[3,3],[3,4],[5,0],[5,1],[5,2],[5,3],[5,5],[5,6],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[2,6],[2,7],[2,8],[4,7],[4,8],[4,9],[8,8],[8,9],[6,8],[0,4],[0,5],[9,0],[9,1],[9,2],[9,3],[9,4]],
+   api:['robot.atGoal()','break','Complex navigation'],
+   check:s=>s.goals===1},
+  {name:"Boss Level",w:12,h:10,
+   obj:"Collect all 💎 gems AND reach the 🟢 goal. Use everything you've learned!",
+   hint:'// Plan your route!\n// Hint: collect gems first, then navigate to goal\nfor (let i = 0; i < 5; i++)\n    robot.moveRight()\n    robot.grab()\n\nfor (let i = 0; i < 4; i++)\n    robot.moveDown()\n    robot.grab()\n\nfor (let i = 0; i < 6; i++)\n    robot.moveRight()\n\nwhile (not robot.atGoal():\n    if (robot.canMove("down"):\n        robot.moveDown()\n    } else if (robot) {canMove("right")) {\n        robot)moveRight()\n}\n}\n}',
+   bot:[0,0],goal:[[11,9]],
+   gems:[[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4],[8,5],[8,6],[8,7],[8,8],[10,2],[10,3],[10,4]],
+   walls:[[6,0],[6,1],[6,2],[6,3],[6,4],[3,4],[3,5],[3,6],[3,7],[7,6],[7,7],[7,8],[9,0],[9,1],[9,2],[9,5],[9,6],[9,7],[9,8],[0,8],[1,8],[2,8],[5,8],[5,9]],
+   api:['Everything!','Functions, loops, sensing','Plan before coding'],
+   check:s=>s.goals===1&&s.gems>=10}
+];
+
+let rLevel=0,rState=null,rRunning=false,rBeaten=new Set();
+
+function initRobot(){
+  renderRobotLevels();
+  loadRobotLevel(0);
+  // Tab support
+  const ta=E('rCode');
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();robotRun();}
+    if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind2=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind2+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind2.length+ext.length;}
+  });
+}
+
+function renderRobotLevels(){
+  E('rLevelBtns').innerHTML=RLEVELS.map((_,i)=>
+    `<button class="robot-lvl-btn ${i===rLevel?'cur':''} ${rBeaten.has(i)?'beat':''}" onclick="loadRobotLevel(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function loadRobotLevel(i){
+  rLevel=i;
+  const lv=RLEVELS[i];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  E('rLevelBadge').textContent=`Level ${i+1}: ${lv.name}`;
+  E('rObjective').innerHTML=lv.obj;
+  E('rCode').value=lv.hint;
+  E('rConsole').innerHTML='<span class="rc-info">Write code and press Run. Ctrl+Enter to execute.</span>';
+  E('rApiRef').innerHTML='<strong style="color:var(--g)">API:</strong> '+lv.api.map(a=>`<code>${a}</code>`).join(' &nbsp; ');
+  renderRobotLevels();
+  renderGrid();
+}
+
+function renderGrid(){
+  const lv=RLEVELS[rLevel];
+  const g=E('robotGrid');
+  g.style.gridTemplateColumns=`repeat(${lv.w},48px)`;
+  let html='';
+  for(let y=0;y<lv.h;y++){
+    for(let x=0;x<lv.w;x++){
+      const isWall=lv.walls.some(w=>w[0]===x&&w[1]===y);
+      const isGem=lv.gems.some(gm=>gm[0]===x&&gm[1]===y)&&!rState.collected.has(`${x},${y}`);
+      const isGoal=lv.goal.some(gl=>gl[0]===x&&gl[1]===y);
+      let cls='robot-cell';
+      if(isWall)cls+=' wall';
+      else if(isGoal)cls+=' goal';
+      let content='';
+      if(isWall)content='🧱';
+      else if(isGem)content='💎';
+      else if(isGoal)content='🟢';
+      html+=`<div class="${cls}" id="rc_${x}_${y}">${content}</div>`;
+    }
+  }
+  g.innerHTML=html;
+  updateBotPos();
+}
+
+function updateBotPos(){
+  const bot=E('robotBot');
+  const cell=document.getElementById(`rc_${rState.x}_${rState.y}`);
+  if(cell){
+    const gw=E('robotGrid');
+    const gr=gw.getBoundingClientRect();
+    const cr=cell.getBoundingClientRect();
+    bot.style.left=(cr.left-gr.left+cr.width/2-16)+'px';
+    bot.style.top=(cr.top-gr.top+cr.height/2-16)+'px';
+  }
+}
+
+function rLog(msg,cls='rc-ok'){
+  const c=E('rConsole');
+  c.innerHTML+=`<div class="${cls}">${msg}</div>`;
+  c.scrollTop=c.scrollHeight;
+}
+
+async function robotRun(){
+  if(rRunning)return;
+  rRunning=true;
+  E('rRunBtn').disabled=true;
+  // Reset state but keep level
+  const lv=RLEVELS[rLevel];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  renderGrid();
+  E('rConsole').innerHTML='';
+  rLog('Running...','rc-info');
+
+  const code=E('rCode').value;
+  const speed=parseInt(E('rSpeed').value);
+  const actions=[];
+
+  // Parse code using existing interpreter, but capture robot commands
+  try{
+    robotParseLua(code,actions);
+  }catch(e){
+    rLog(`Error: ${e.message}`,'rc-err');
+    rRunning=false;E('rRunBtn').disabled=false;return;
+  }
+
+  // Execute actions with animation
+  for(const act of actions){
+    if(rState.dead)break;
+    await new Promise(r=>setTimeout(r,speed));
+    executeRobotAction(act);
+    updateBotPos();
+    renderGrid();
+  }
+
+  // Check win
+  const lv2=RLEVELS[rLevel];
+  if(lv2.check(rState)){
+    rLog(`✅ Level ${rLevel+1} complete! (+50 XP)`,'rc-ok');
+    if(!rBeaten.has(rLevel)){rBeaten.add(rLevel);xp+=50;updH();}
+    renderRobotLevels();
+  }else if(!rState.dead){
+    rLog(`❌ Objective not met. Gems: ${rState.gems}, Goals reached: ${rState.goals}`,'rc-err');
+  }
+  rLog(`Steps: ${rState.steps}`,'rc-info');
+  rRunning=false;E('rRunBtn').disabled=false;
+}
+
+function robotReset(){
+  if(rRunning)return;
+  loadRobotLevel(rLevel);
+}
+
+function executeRobotAction(act){
+  const lv=RLEVELS[rLevel];
+  const isWall=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+
+  switch(act.type){
+    case'move':{
+      let nx=rState.x,ny=rState.y;
+      if(act.dir==='up')ny--;if(act.dir==='down')ny++;if(act.dir==='left')nx--;if(act.dir==='right')nx++;
+      if(isWall(nx,ny)){rLog(`💥 Can't move ${act.dir} — wall/edge!`,'rc-err');rState.dead=true;return;}
+      rState.x=nx;rState.y=ny;rState.steps++;
+      // Check goal
+      if(lv.goal.some(g=>g[0]===nx&&g[1]===ny))rState.goals=1;
+      // Mark visited
+      const cell=document.getElementById(`rc_${nx}_${ny}`);
+      if(cell&&!cell.classList.contains('goal'))cell.classList.add('visited');
+      break;
+    }
+    case'grab':{
+      const key=`${rState.x},${rState.y}`;
+      if(lv.gems.some(g=>g[0]===rState.x&&g[1]===rState.y)&&!rState.collected.has(key)){
+        rState.collected.add(key);rState.gems++;
+        rLog(`💎 Grabbed gem! (${rState.gems} total)`);
+      }else{
+        rLog('Nothing to grab here.','rc-info');
+      }
+      break;
+    }
+    case'print':rLog(act.msg);break;
+  }
+}
+
+// Parse Python code into robot actions
+
+
+
+
+
+
+function robotParseLua(code,actions){}
+function initPlayground(){
+    const rv=document.getElementById('robotView');
+    if(!rv||rv.dataset.pgInit)return;rv.dataset.pgInit='1';
+    rv.innerHTML=`<div style="display:flex;height:100%;gap:0;min-height:0"><div style="flex:1;display:flex;flex-direction:column;border-right:1px solid var(--bdr)"><div style="padding:8px 12px;font-size:11px;color:var(--t2);border-bottom:1px solid var(--bdr);display:flex;gap:8px"><span style="color:var(--g);font-weight:700">HTML + CSS</span><span style="flex:1"></span><button onclick="runPG()" style="background:var(--g);color:var(--bg);border:none;padding:2px 12px;border-radius:4px;cursor:pointer;font-size:11px">▶ Run</button></div><textarea id="pg_code" style="flex:1;background:var(--bg);color:var(--t1);border:none;padding:12px;font-family:'JetBrains Mono',monospace;font-size:12px;resize:none;outline:none;line-height:1.6" spellcheck="false"></textarea></div><div style="flex:1;display:flex;flex-direction:column"><div style="padding:8px 12px;font-size:11px;color:var(--t2);border-bottom:1px solid var(--bdr)"><span style="color:var(--g);font-weight:700">Preview</span></div><div style="flex:1;position:relative;min-height:0"><iframe id="pg_frame" style="width:100%;height:100%;border:none;background:white;position:absolute;top:0;left:0" sandbox="allow-scripts"></iframe></div></div></div>`;
+    const ta=document.getElementById('pg_code');
+    ta.value='<style>\n  body {\n    margin: 0;\n    min-height: 100vh;\n    display: grid;\n    place-items: center;\n    font-family: system-ui, sans-serif;\n    background: #0f172a;\n    color: white;\n  }\n  .card {\n    background: #1e293b;\n    padding: 32px;\n    border-radius: 16px;\n    box-shadow: 0 8px 32px rgba(0,0,0,0.3);\n    text-align: center;\n    transition: transform 0.3s;\n  }\n  .card:hover { transform: translateY(-4px) scale(1.02); }\n  h1 { color: #06b6d4; margin: 0 0 8px; }\n  p { color: #94a3b8; margin: 0; }\n  .btn {\n    display: inline-block;\n    margin-top: 16px;\n    padding: 10px 24px;\n    background: linear-gradient(135deg, #06b6d4, #8b5cf6);\n    color: white;\n    border-radius: 8px;\n    text-decoration: none;\n    font-weight: 600;\n    transition: opacity 0.2s;\n  }\n  .btn:hover { opacity: 0.9; }\n</style>\n\n<div class="card">\n  <h1>CSS.LAB</h1>\n  <p>Edit this code and press Run!</p>\n  <a class="btn" href="#">Try It</a>\n</div>';
+    ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPG();}if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,b=ta.value;ta.value=b.slice(0,s)+'    '+b.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}});
+    runPG();
+}
+function runPG(){const code=document.getElementById('pg_code').value;document.getElementById('pg_frame').srcdoc=code;}
+
+// ═══ INIT ═══
+rSB();go(0);
+</script>
+</body>
+</html>
